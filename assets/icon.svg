@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2D6A5E"/>
+      <stop offset="100%" stop-color="#1E4D44"/>
+    </linearGradient>
+    <linearGradient id="coral" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E67E62"/>
+      <stop offset="100%" stop-color="#D96B4F"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <!-- Outer 360 breathing wave rings -->
+  <circle cx="256" cy="256" r="190" fill="none" stroke="#EBF4F1" stroke-opacity="0.16" stroke-width="6"/>
+  <circle cx="256" cy="256" r="154" fill="none" stroke="url(#coral)" stroke-opacity="0.72" stroke-width="10" stroke-dasharray="28 14"/>
+  <circle cx="256" cy="256" r="118" fill="#FAF8F5" fill-opacity="0.1"/>
+  <!-- Stylized J + Core Spine Emblem -->
+  <path d="M292 148 V286 C292 332 258 364 212 364 C178 364 152 344 146 312" fill="none" stroke="#FAF8F5" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Core Diaphragm Dot -->
+  <circle cx="292" cy="148" r="20" fill="#D96B4F"/>
+  <circle cx="212" cy="256" r="12" fill="#EBF4F1" fill-opacity="0.85"/>
+</svg>
