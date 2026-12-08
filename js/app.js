@@ -25,6 +25,7 @@ window.JalinApp = window.JalinApp || {};
 
   let state = loadState();
   let activeCleanupFns = [];
+  let activeWorkoutCheerFn = null;
 
   function loadState() {
     try {
@@ -65,6 +66,7 @@ window.JalinApp = window.JalinApp || {};
 
   function runCleanup() {
     ns.pauseAllMedia(null);
+    activeWorkoutCheerFn = null;
     activeCleanupFns.forEach((fn) => {
       try { fn(); } catch (e) {}
     });
@@ -79,25 +81,6 @@ window.JalinApp = window.JalinApp || {};
         window.location.hostname === '127.0.0.1');
     if (canSW) {
       navigator.serviceWorker.register('./sw.js').catch(function () {});
-    }
-  }
-
-  function updateEnvBadge() {
-    const badge = document.getElementById('env-badge');
-    if (!badge) return;
-    const isStandalone =
-      window.navigator.standalone === true ||
-      window.matchMedia('(display-mode: standalone)').matches;
-
-    if (isStandalone) {
-      badge.textContent = '📱 iPhone App 模式';
-      badge.classList.remove('local-mode');
-    } else if (ns.isHttpOrigin) {
-      badge.textContent = '🌐 站內 YouTube 直播';
-      badge.classList.remove('local-mode');
-    } else {
-      badge.textContent = '📂 本機離線模式（免 .bat）';
-      badge.classList.add('local-mode');
     }
   }
 
@@ -155,22 +138,56 @@ window.JalinApp = window.JalinApp || {};
     const stack = document.createElement('div');
     stack.className = 'section-stack';
 
-    // Hero Card
+    // Hero Card — Core Concept + Real QiuQiu Greeting Strip
+    const QIU_QUOTES = [
+      '汪！今天先做 360° 深呼吸，球球在旁邊陪妳一起開機 🐾',
+      '保加利亞分腿蹲慢慢下放 3 秒，球球幫妳數 1、2、3～加油！💛',
+      '做完一組記得喝口水、看右下角計時器休息一下喔 🐾',
+      '去「Zone 2 有氧」按開始，球球馬上跟著節拍陪妳一起超慢跑！',
+      '不需要追求大重量，穩定呼吸＋不折腰就是最棒的訓練 ✨'
+    ];
+    let qiuQuoteIdx = Math.floor(Math.random() * QIU_QUOTES.length);
+
     const hero = document.createElement('section');
     hero.className = 'card card-hero';
     hero.innerHTML = [
-      '<div class="hero-eyebrow">✨ 46 歲專屬居家科學重訓 × David Miao 金剛熊康復核心</div>',
-      '<h1 class="hero-title">先學會呼吸與腹內壓，再用保加利亞分腿蹲打造護骨肌力</h1>',
-      '<p class="hero-desc">',
-      '  針對 <strong>' + p.heightCm + ' cm / ' + p.weightKg + ' kg</strong> 的居家空間與現有器材（1kg 啞鈴、15kg 彈力帶、瑜珈墊、椅子），設計每週 3 天、每次約 60 分鐘的「訓前喚醒 → 科學主訓 → 副交感收操」完整課表。',
-      '</p>',
-      '<div class="hero-cta-row">',
-      '  <button type="button" class="btn btn-coral" id="hero-start-day1">🏋️‍♀️ 開始 Day 1（含保加利亞分腿蹲）</button>',
-      '  <button type="button" class="btn btn-white" id="hero-open-breath">🌬️ 360° 呼吸引導練習</button>',
-      '  <button type="button" class="btn btn-ghost-light" id="hero-open-install">📱 裝進姊姊的 iPhone</button>',
-      '</div>'
+      '<div class="hero-eyebrow">✨ 核心概念｜David Miao 康復呼吸 × 科學居家重訓</div>',
+      '<h1 class="hero-title" style="margin-bottom:14px;">先建立 360° 呼吸與腹內壓穩定，再結合科學漸進阻力與低衝擊有氧，打造護骨、護腰、長久可持續的居家肌力。</h1>',
+      '<button type="button" class="qq-home-buddy" id="qq-home-buddy" aria-label="點擊動畫球球打氣與換裝">',
+      '  <canvas id="qq-home-canvas" class="qq-home-canvas" width="92" height="82" aria-label="獨立動畫球球打氣"></canvas>',
+      '  <div class="qq-home-copy">',
+      '    <span class="qq-home-tag">🐾 獨立動畫球球陪練中・點我打氣換裝</span>',
+      '    <span class="qq-home-quote" id="qq-home-quote">' + escapeHtml(QIU_QUOTES[qiuQuoteIdx]) + '</span>',
+      '  </div>',
+      '</button>'
     ].join('');
     stack.appendChild(hero);
+
+    // 7-Day Schedule Strip (Directly Below Core Concept)
+    const weekCard = document.createElement('section');
+    weekCard.className = 'card';
+    weekCard.innerHTML = [
+      '<div class="section-title-row">',
+      '  <div>',
+      '    <h2 class="section-title">一週 7 天科學排程（3天重訓 ＋ 3天低衝擊有氧 ＋ 1天修復）</h2>',
+      '    <p class="section-sub">點擊任一天數可直接開啟對應訓練或有氧工具</p>',
+      '  </div>',
+      '</div>',
+      '<div class="week-strip">',
+      ns.DATA.weeklySchedule
+        .map((item, idx) => {
+          return [
+            '<button type="button" class="day-tile ' + item.type + '" data-week-idx="' + idx + '">',
+            '  <div class="day-tile-head"><span>' + escapeHtml(item.day) + '</span><span>' + (item.type === 'strength' ? '重訓' : item.type === 'cardio' ? '有氧' : '修復') + '</span></div>',
+            '  <div class="day-tile-title">' + escapeHtml(item.title) + '</div>',
+            '  <div class="day-tile-meta">' + escapeHtml(item.meta) + '</div>',
+            '</button>'
+          ].join('');
+        })
+        .join(''),
+      '</div>'
+    ].join('');
+    stack.appendChild(weekCard);
 
     // Quick Biometrics & Progress Stats
     const stats = document.createElement('section');
@@ -182,9 +199,9 @@ window.JalinApp = window.JalinApp || {};
       '  <div class="stat-note">BMI ' + p.bmi + '・重在增肌與保骨密度</div>',
       '</div>',
       '<div class="stat-card">',
-      '  <div class="stat-label">46 歲 Zone 2 有氧心率</div>',
+      '  <div class="stat-label">Zone 2 有氧心率</div>',
       '  <div class="stat-value">' + p.zone2Bpm + '</div>',
-      '  <div class="stat-note">推估最大心率 ' + p.maxHr + ' bpm（可順暢對話）</div>',
+      '  <div class="stat-note">建議有氧強度（可順暢對話）</div>',
       '</div>',
       '<div class="stat-card">',
       '  <div class="stat-label">本週有氧累計</div>',
@@ -216,39 +233,13 @@ window.JalinApp = window.JalinApp || {};
     ].join('');
     stack.appendChild(equipCard);
 
-    // 7-Day Schedule Strip
-    const weekCard = document.createElement('section');
-    weekCard.className = 'card';
-    weekCard.innerHTML = [
-      '<div class="section-title-row">',
-      '  <div>',
-      '    <h2 class="section-title">一週 7 天科學排程（3天重訓 ＋ 3天低衝擊有氧 ＋ 1天修復）</h2>',
-      '    <p class="section-sub">點擊任一天數可直接開啟對應訓練或有氧工具</p>',
-      '  </div>',
-      '</div>',
-      '<div class="week-strip">',
-      ns.DATA.weeklySchedule
-        .map((item, idx) => {
-          return [
-            '<button type="button" class="day-tile ' + item.type + '" data-week-idx="' + idx + '">',
-            '  <div class="day-tile-head"><span>' + escapeHtml(item.day) + '</span><span>' + (item.type === 'strength' ? '重訓' : item.type === 'cardio' ? '有氧' : '修復') + '</span></div>',
-            '  <div class="day-tile-title">' + escapeHtml(item.title) + '</div>',
-            '  <div class="day-tile-meta">' + escapeHtml(item.meta) + '</div>',
-            '</button>'
-          ].join('');
-        })
-        .join(''),
-      '</div>'
-    ].join('');
-    stack.appendChild(weekCard);
-
     // 3 Scientific + Rehab Pillars
     const pillarCard = document.createElement('section');
     pillarCard.className = 'card';
     pillarCard.innerHTML = [
       '<div class="section-title-row">',
       '  <div>',
-      '    <h2 class="section-title">為什麼這份課表最適合 46 歲姊姊？</h2>',
+      '    <h2 class="section-title">為什麼這份課表這麼有效？</h2>',
       '    <p class="section-sub">融合 David Miao 康復底層邏輯與全球實證運動醫學</p>',
       '  </div>',
       '</div>',
@@ -268,10 +259,35 @@ window.JalinApp = window.JalinApp || {};
 
     root.appendChild(stack);
 
-    // Bind events
-    hero.querySelector('#hero-start-day1').addEventListener('click', () => navigateTo('workouts', { dayId: 'day1' }));
-    hero.querySelector('#hero-open-breath').addEventListener('click', () => navigateTo('rehab'));
-    hero.querySelector('#hero-open-install').addEventListener('click', openInstallModal);
+    const qqBuddyBtn = hero.querySelector('#qq-home-buddy');
+    const qqHomeCanvas = hero.querySelector('#qq-home-canvas');
+    const qqQuoteEl = hero.querySelector('#qq-home-quote');
+    let homeOutfit = 'bandana';
+    let homeCheerTimer = null;
+    const homeAnimator =
+      qqHomeCanvas && ns.QiuQiuAnimator
+        ? new ns.QiuQiuAnimator(qqHomeCanvas, { mode: 'idle', outfit: homeOutfit, showTrack: false })
+        : null;
+    registerCleanup(() => {
+      clearTimeout(homeCheerTimer);
+      if (homeAnimator) homeAnimator.destroy();
+    });
+    if (qqBuddyBtn && qqQuoteEl) {
+      qqBuddyBtn.addEventListener('click', () => {
+        qiuQuoteIdx = (qiuQuoteIdx + 1) % QIU_QUOTES.length;
+        qqQuoteEl.textContent = QIU_QUOTES[qiuQuoteIdx];
+        if (homeAnimator) {
+          homeOutfit = homeOutfit === 'bandana' ? 'harness' : 'bandana';
+          homeAnimator.setOutfit(homeOutfit);
+          homeAnimator.setMode('cheer');
+          homeAnimator.triggerHop();
+          clearTimeout(homeCheerTimer);
+          homeCheerTimer = setTimeout(() => {
+            homeAnimator.setMode('idle');
+          }, 1900);
+        }
+      });
+    }
 
     weekCard.querySelectorAll('[data-week-idx]').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -385,6 +401,9 @@ window.JalinApp = window.JalinApp || {};
         btn.textContent = totalSets === 1 ? (nextVal ? '✓ 已完成此項' : '○ 標記完成') : (nextVal ? '✓ 第 ' + s + ' 組' : '○ 第 ' + s + ' 組');
         checkAllDone();
         updateSessionProgressBanner(dayKey);
+        if (nextVal && activeWorkoutCheerFn) {
+          activeWorkoutCheerFn(ex, dayKey);
+        }
         if (nextVal && ex.restSec > 0) {
           ns.startRestTimer(ex.restSec, ex.name);
         }
@@ -446,7 +465,17 @@ window.JalinApp = window.JalinApp || {};
     });
     stack.appendChild(switcher);
 
-    // Session Summary Banner
+    // Session Summary Banner + Live Animated QiuQiu Workout Companion
+    const workoutIntroMsgs = {
+      day1: '今天有必練保加利亞分腿蹲！先做 360° 呼吸開機，每完成一組勾起來球球會舉手歡呼喔 🐾',
+      day2: '美背肩袖與核心日～記得收下巴、肩膀遠離耳朵，球球在旁邊幫妳加油 🐾',
+      day3: '15kg 彈力帶進階挑戰日！穩住離心 3 秒下放，球球陪妳一起數 1、2、3 💛'
+    };
+    const defaultWorkoutMsg =
+      prog.pct === 100
+        ? '🏆 太強了！本日 100% 組數達標，球球舉雙手給妳滿分歡呼 💛'
+        : (workoutIntroMsgs[w.id] || workoutIntroMsgs.day1);
+
     const banner = document.createElement('section');
     banner.className = 'session-summary-bar';
     banner.innerHTML = [
@@ -459,9 +488,82 @@ window.JalinApp = window.JalinApp || {};
       '<div style="text-align:right;">',
       '  <div style="font-size:0.8rem;color:var(--ink-muted);font-weight:700;">今日訓練進度</div>',
       '  <div id="session-prog-text" style="font-size:1.15rem;font-weight:800;color:var(--sage-dark);">' + prog.done + ' / ' + prog.total + ' 組（' + prog.pct + '%）</div>',
-      '</div>'
+      '</div>',
+      '<button type="button" class="qq-workout-buddy' + (prog.pct === 100 ? ' cheering' : '') + '" id="qq-workout-buddy" aria-label="點擊動畫球球打氣與換裝">',
+      '  <canvas id="qq-workout-canvas" class="qq-workout-canvas" width="92" height="82" aria-label="獨立動畫球球重訓陪練"></canvas>',
+      '  <div class="qq-workout-copy">',
+      '    <span class="qq-workout-tag" id="qq-workout-tag">🐾 動畫球球重訓陪練中・點我換裝打氣</span>',
+      '    <span class="qq-workout-msg" id="qq-workout-msg">' + escapeHtml(defaultWorkoutMsg) + '</span>',
+      '  </div>',
+      '</button>'
     ].join('');
     stack.appendChild(banner);
+
+    const qqWorkoutBtn = banner.querySelector('#qq-workout-buddy');
+    const qqWorkoutCanvas = banner.querySelector('#qq-workout-canvas');
+    const qqWorkoutTag = banner.querySelector('#qq-workout-tag');
+    const qqWorkoutMsg = banner.querySelector('#qq-workout-msg');
+    let workoutOutfit = w.id === 'day3' ? 'bandana' : 'harness';
+    let workoutCheerTimer = null;
+    const workoutAnimator =
+      qqWorkoutCanvas && ns.QiuQiuAnimator
+        ? new ns.QiuQiuAnimator(qqWorkoutCanvas, {
+            mode: prog.pct === 100 ? 'cheer' : 'idle',
+            outfit: workoutOutfit,
+            showTrack: false
+          })
+        : null;
+
+    function triggerWorkoutCheer(msgText, keepCheering) {
+      if (qqWorkoutMsg && msgText) qqWorkoutMsg.textContent = msgText;
+      if (qqWorkoutBtn) qqWorkoutBtn.classList.add('cheering');
+      if (workoutAnimator) {
+        workoutAnimator.setMode('cheer');
+        workoutAnimator.triggerHop();
+      }
+      clearTimeout(workoutCheerTimer);
+      if (!keepCheering) {
+        workoutCheerTimer = setTimeout(() => {
+          if (qqWorkoutBtn) qqWorkoutBtn.classList.remove('cheering');
+          if (workoutAnimator) workoutAnimator.setMode('idle');
+        }, 2800);
+      }
+    }
+
+    activeWorkoutCheerFn = function (ex, dKey) {
+      if (dKey !== w.id) return;
+      const latest = getDaySetProgress(w.id);
+      if (latest.pct === 100) {
+        triggerWorkoutCheer('🏆 太棒了！' + w.label + ' 全部組數 100% 完成，球球滿分歡呼 🐾💛', true);
+      } else {
+        triggerWorkoutCheer('完成一組「' + ex.name + '」！目前進度 ' + latest.pct + '%，球球搖尾巴拍拍手 🐾', false);
+      }
+    };
+
+    if (qqWorkoutBtn) {
+      qqWorkoutBtn.addEventListener('click', () => {
+        workoutOutfit = workoutOutfit === 'bandana' ? 'harness' : 'bandana';
+        if (workoutAnimator) workoutAnimator.setOutfit(workoutOutfit);
+        if (qqWorkoutTag) {
+          qqWorkoutTag.textContent =
+            workoutOutfit === 'bandana'
+              ? '💛 黃領巾球球陪練中・點我換灰藍背帶'
+              : '💙 灰藍背帶球球陪練中・點我換黃領巾';
+        }
+        const latest = getDaySetProgress(w.id);
+        triggerWorkoutCheer(
+          workoutOutfit === 'bandana'
+            ? '換上黃色狗狗領巾幫妳打氣！呼吸穩住、核心繃緊，下一組一定更穩 💛'
+            : '換上灰藍色背帶陪妳訓練！膝蓋對準第二腳趾，球球幫妳加油 🐾',
+          latest.pct === 100
+        );
+      });
+    }
+
+    registerCleanup(() => {
+      clearTimeout(workoutCheerTimer);
+      if (workoutAnimator) workoutAnimator.destroy();
+    });
 
     // Phase Filter Pills
     const filterBar = document.createElement('div');
@@ -519,6 +621,33 @@ window.JalinApp = window.JalinApp || {};
     ].join('');
     stack.appendChild(finishCard);
 
+    // 8-Week Progression Roadmap (Moved into 3-Day Strength View)
+    const roadCard = document.createElement('section');
+    roadCard.className = 'card';
+    roadCard.innerHTML = [
+      '<div class="section-title-row">',
+      '  <div>',
+      '    <h2 class="section-title">8 週漸進超負荷週計畫（1kg 啞鈴 × 15kg 彈力帶）</h2>',
+      '    <p class="section-sub">沒重器材也能透過「離心慢放、單腳力學、彈力帶變阻、1.5 次數法」持續進步</p>',
+      '  </div>',
+      '</div>',
+      '<div class="roadmap-grid">',
+      ns.DATA.roadmap
+        .map(
+          (r, i) =>
+            '<div class="roadmap-card ' + (i === 0 ? 'current' : '') + '">' +
+            '<span class="chip sage" style="margin-bottom:8px;">' + escapeHtml(r.badge) + '</span>' +
+            '<h3 style="margin:0 0 8px;font-size:1.05rem;color:var(--ink);">' + escapeHtml(r.phase) + '</h3>' +
+            '<ul style="margin:0;padding-left:18px;font-size:0.9rem;color:var(--ink-muted);">' +
+            r.details.map((d) => '<li style="margin-bottom:4px;">' + escapeHtml(d) + '</li>').join('') +
+            '</ul>' +
+            '</div>'
+        )
+        .join(''),
+      '</div>'
+    ].join('');
+    stack.appendChild(roadCard);
+
     root.appendChild(stack);
 
     finishCard.querySelector('#complete-workout-btn').addEventListener('click', () => {
@@ -528,7 +657,9 @@ window.JalinApp = window.JalinApp || {};
         title: w.label + ' ' + w.title
       });
       saveState();
-      alert('太棒了！已為姊姊紀錄完成「' + w.label + '」🎉 記得補充蛋白質並喝水喔！');
+      if (ns.showQiuQiuCheer) {
+        ns.showQiuQiuCheer('重訓達標！球球拍拍手 🐾', '太棒了！已完成「' + w.label + '」，記得補充蛋白質並喝水喔 💛', 'bandana');
+      }
     });
 
     finishCard.querySelector('#reset-day-sets-btn').addEventListener('click', () => {
@@ -608,7 +739,7 @@ window.JalinApp = window.JalinApp || {};
   }
 
   /* ========================================================================
-     View 4: 有氧＆週計劃 Cardio & Roadmap
+     View 4: Zone 2 有氧 Cardio
      ======================================================================== */
   function renderCardioView(root) {
     const stack = document.createElement('div');
@@ -620,28 +751,22 @@ window.JalinApp = window.JalinApp || {};
     infoCard.innerHTML = [
       '<div class="section-title-row">',
       '  <div>',
-      '    <h2 class="section-title">46 歲專屬有氧處方：低衝擊 Zone 2 為核心</h2>',
+      '    <h2 class="section-title">專屬有氧處方：低衝擊 Zone 2 為核心</h2>',
       '    <p class="section-sub">重訓週一三五為主軸，有氧安排在非重訓日（週二、週四、週六各 25–40 分鐘，每週總計 90–120 分鐘）</p>',
       '  </div>',
       '  <span class="chip amber">目標心率 105–122 bpm</span>',
       '</div>',
-      '<p style="margin:6px 0 12px;font-size:0.94rem;color:var(--ink);">',
-      '  <strong>為什麼不建議天天爆汗 HIIT？</strong> 46 歲女性若在每週 3 天肌力訓練外再做過多高強度喘跳，容易拉高壓力荷爾蒙（皮質醇）影響睡眠與肌肉修復。Zone 2「邊動邊能輕鬆聊天」的 180 步頻超慢跑或快走，最能穩定代謝、燃脂並護膝護骨！',
-      '</p>',
-      '<div class="hero-cta-row">',
-      '  <button type="button" class="btn btn-outline" data-add-cardio="20">＋ 紀錄 20 分有氧</button>',
-      '  <button type="button" class="btn btn-outline" data-add-cardio="30">＋ 紀錄 30 分有氧</button>',
-      '  <button type="button" class="btn btn-primary" data-add-cardio="40">＋ 紀錄 40 分有氧</button>',
-      '  <span class="chip sage" id="cardio-total-badge">本週累計：' + state.cardioMinutes + ' 分鐘</span>',
-      '</div>'
+      '<p style="margin:6px 0 0;font-size:0.94rem;color:var(--ink);">',
+      '  <strong>為什麼不建議天天爆汗 HIIT？</strong> 在每週 3 天肌力訓練外若再做過多高強度喘跳，容易拉高壓力荷爾蒙（皮質醇）影響睡眠與肌肉修復。Zone 2「邊動邊能輕鬆聊天」的超慢跑或快走，最能穩定代謝、燃脂並護膝護骨！',
+      '</p>'
     ].join('');
     stack.appendChild(infoCard);
 
-    // 180 BPM Metronome Card
+    // Adjustable BPM Metronome Card
     const metroCard = document.createElement('section');
     metroCard.className = 'card';
-    const metroHandle = ns.mountMetronome(metroCard, (mins) => {
-      addCardioLog(mins, '180 BPM 超慢跑節拍器');
+    const metroHandle = ns.mountMetronome(metroCard, (session) => {
+      addCardioLog(session);
     });
     registerCleanup(() => metroHandle && metroHandle.destroy && metroHandle.destroy());
     stack.appendChild(metroCard);
@@ -649,54 +774,29 @@ window.JalinApp = window.JalinApp || {};
     // Slow Jogging Video Exercise Card
     stack.appendChild(buildExerciseCard(ns.DATA.exercises.cardio_slowjog, 'cardio'));
 
-    // 8-Week Progression Roadmap
-    const roadCard = document.createElement('section');
-    roadCard.className = 'card';
-    roadCard.innerHTML = [
-      '<div class="section-title-row">',
-      '  <div>',
-      '    <h2 class="section-title">8 週漸進超負荷路線圖（1kg 啞鈴 × 15kg 彈力帶）</h2>',
-      '    <p class="section-sub">沒重器材也能透過「離心慢放、單腳力學、彈力帶變阻、1.5 次數法」持續進步</p>',
-      '  </div>',
-      '</div>',
-      '<div class="roadmap-grid">',
-      ns.DATA.roadmap
-        .map(
-          (r, i) =>
-            '<div class="roadmap-card ' + (i === 0 ? 'current' : '') + '">' +
-            '<span class="chip sage" style="margin-bottom:8px;">' + escapeHtml(r.badge) + '</span>' +
-            '<h3 style="margin:0 0 8px;font-size:1.05rem;color:var(--ink);">' + escapeHtml(r.phase) + '</h3>' +
-            '<ul style="margin:0;padding-left:18px;font-size:0.9rem;color:var(--ink-muted);">' +
-            r.details.map((d) => '<li style="margin-bottom:4px;">' + escapeHtml(d) + '</li>').join('') +
-            '</ul>' +
-            '</div>'
-        )
-        .join(''),
-      '</div>'
-    ].join('');
-    stack.appendChild(roadCard);
-
     root.appendChild(stack);
-
-    infoCard.querySelectorAll('[data-add-cardio]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const mins = parseInt(btn.getAttribute('data-add-cardio'), 10);
-        addCardioLog(mins, 'Zone 2 超慢跑／快走');
-      });
-    });
   }
 
-  function addCardioLog(mins, note) {
-    state.cardioMinutes += mins;
-    state.cardioLog.unshift({ date: todayStr(), mins: mins, note: note });
+  function addCardioLog(session) {
+    const mins = typeof session === 'number' ? session : (session.mins || 0);
+    if (mins <= 0) return;
+    const durationText = (session && session.durationText) ? session.durationText : (mins + ' 分鐘');
+    const note = (session && session.bpm) ? (session.bpm + ' BPM 超慢跑') : 'Zone 2 超慢跑／快走';
+    state.cardioMinutes = Math.round((state.cardioMinutes + mins) * 10) / 10;
+    state.cardioLog.unshift({ date: todayStr(), mins: mins, durationText: durationText, note: note });
     saveState();
-    const badge = document.getElementById('cardio-total-badge');
-    if (badge) badge.textContent = '本週累計：' + state.cardioMinutes + ' 分鐘';
-    alert('已紀錄 ' + mins + ' 分鐘有氧運動！目前累計 ' + state.cardioMinutes + ' 分鐘 👏');
+    const stepsNote = (session && session.steps) ? ('・共 ' + session.steps + ' 步') : '';
+    if (ns.showQiuQiuCheer) {
+      ns.showQiuQiuCheer(
+        '球球陪跑完成！🐾',
+        '已紀錄本次有氧 ' + durationText + '（約 ' + mins + ' 分鐘・' + note + stepsNote + '）💛',
+        'bandana'
+      );
+    }
   }
 
   /* ========================================================================
-     View 5: 紀錄＆iPhone App Progress & Install
+     View 5: 訓練紀錄 Progress
      ======================================================================== */
   function renderProgressView(root) {
     const stack = document.createElement('div');
@@ -709,7 +809,7 @@ window.JalinApp = window.JalinApp || {};
     const summaryCard = document.createElement('section');
     summaryCard.className = 'card';
     summaryCard.innerHTML = [
-      '<h2 class="section-title" style="margin-bottom:12px;">姊姊的訓練紀錄本（自動儲存於本機手機／電腦）</h2>',
+      '<h2 class="section-title" style="margin-bottom:12px;">個人訓練紀錄本（自動儲存於本機手機／電腦）</h2>',
       '<div class="stats-grid">',
       '  <div class="stat-card"><div class="stat-label">累計完成重訓次數</div><div class="stat-value">' + state.completedWorkouts.length + ' 次</div><div class="stat-note">建議每週穩定 3 次</div></div>',
       '  <div class="stat-card"><div class="stat-label">本週有氧時間</div><div class="stat-value">' + state.cardioMinutes + ' 分</div><div class="stat-note">目標 90–120 分鐘</div></div>',
@@ -717,7 +817,7 @@ window.JalinApp = window.JalinApp || {};
       '  <div class="stat-card"><div class="stat-label">Day 3 彈力帶進階</div><div class="stat-value">' + d3.pct + '%</div><div class="stat-note">包含彈力帶分腿蹲</div></div>',
       '</div>',
       '<div style="margin-top:16px;">',
-      '  <label for="sister-notes" style="display:block;font-size:0.92rem;font-weight:700;margin-bottom:6px;">姊姊的身體回饋＆小筆記（例如：保加利亞分腿蹲今天踩第 1 階椅子不晃了）</label>',
+      '  <label for="sister-notes" style="display:block;font-size:0.92rem;font-weight:700;margin-bottom:6px;">身體回饋＆訓練小筆記（例如：保加利亞分腿蹲今天穩定度更好了）</label>',
       '  <textarea id="sister-notes" rows="3" style="width:100%;padding:12px;border-radius:12px;border:1px solid var(--border-strong);font-family:inherit;font-size:1rem;" placeholder="寫下今天的膝蓋感受、呼吸是否順暢、或下次想調整的重量...">' + escapeHtml(state.notes) + '</textarea>',
       '  <div class="hero-cta-row" style="margin-top:10px;">',
       '    <button type="button" class="btn btn-primary" id="save-notes-btn">儲存筆記</button>',
@@ -747,18 +847,12 @@ window.JalinApp = window.JalinApp || {};
       '  <div class="roadmap-card">',
       '    <h4 style="margin:0 0 8px;">❤️ 有氧紀錄歷史</h4>',
       cLogs.length
-        ? '<ul style="margin:0;padding-left:18px;font-size:0.9rem;">' + cLogs.map((x) => '<li><strong>' + escapeHtml(x.date) + '</strong>｜+' + x.mins + ' 分鐘（' + escapeHtml(x.note) + '）</li>').join('') + '</ul>'
-        : '<p style="margin:0;font-size:0.9rem;color:var(--ink-muted);">尚無有氧紀錄，可到「有氧＆週計劃」分頁點選分鐘數快速打卡。</p>',
+        ? '<ul style="margin:0;padding-left:18px;font-size:0.9rem;">' + cLogs.map((x) => '<li><strong>' + escapeHtml(x.date) + '</strong>｜' + escapeHtml(x.durationText ? (x.durationText + '（' + x.mins + ' 分鐘）') : ('+' + x.mins + ' 分鐘')) + '・' + escapeHtml(x.note) + '</li>').join('') + '</ul>'
+        : '<p style="margin:0;font-size:0.9rem;color:var(--ink-muted);">尚無有氧紀錄，可到「Zone 2 有氧」分頁使用節拍器計時打卡。</p>',
       '  </div>',
       '</div>'
     ].join('');
     stack.appendChild(logCard);
-
-    // iPhone App & Free HTTPS Hosting Guide Card
-    const appGuide = document.createElement('section');
-    appGuide.className = 'card';
-    appGuide.innerHTML = buildInstallGuideHtml();
-    stack.appendChild(appGuide);
 
     root.appendChild(stack);
 
@@ -822,56 +916,9 @@ window.JalinApp = window.JalinApp || {};
     });
   }
 
-  function buildInstallGuideHtml() {
-    const isStandalone =
-      window.navigator.standalone === true ||
-      window.matchMedia('(display-mode: standalone)').matches;
-
-    return [
-      '<h2 class="section-title" style="margin-bottom:6px;">📱 給姊姊的 iPhone 手機 App 安裝與零 .bat 使用指南</h2>',
-      isStandalone
-        ? '<div class="chip sage" style="margin-bottom:12px;">✓ 太棒了！目前已經是以 iPhone 獨立全螢幕 App 模式開啟！</div>'
-        : '<p class="section-sub" style="margin-bottom:12px;">不需要 App Store 審查、不需要電腦一直開著、完全不需要 .bat 檔！</p>',
-      '<div class="two-col-grid">',
-      '  <div class="roadmap-card current">',
-      '    <h3 style="margin:0 0 8px;font-size:1.05rem;color:var(--sage-dark);">步驟 A｜免費上架 GitHub Pages（或 Netlify Drop）</h3>',
-      '    <ol class="step-list">',
-      '      <li class="step-item"><span class="step-num">1</span><div>將整個 <code>Jalin Work out</code> 專案推上 GitHub Repo，於 <strong>Settings → Pages</strong> 開啟 <code>main</code> 分支即可獲得免費永久 <code>https://帳號.github.io/...</code> 網址（也可用 Netlify Drop 直接拖曳資料夾）。</div></li>',
-      '      <li class="step-item"><span class="step-num">2</span><div>把網址傳給姊姊的 LINE，點開就能在手機與電腦直接站內播放所有 YouTube 真人教學影片，且可使用 <strong>「✏️ 更換 YT」</strong> 自由替換成自己喜歡的影片！</div></li>',
-      '    </ol>',
-      '  </div>',
-      '  <div class="roadmap-card">',
-      '    <h3 style="margin:0 0 8px;font-size:1.05rem;color:var(--coral-dark);">步驟 B｜iPhone Safari 加入主畫面變身手機 App</h3>',
-      '    <ol class="step-list">',
-      '      <li class="step-item"><span class="step-num" style="background:var(--coral);">1</span><div>請姊姊用 iPhone 內建的 <strong>Safari</strong> 瀏覽器打開該專屬網址（勿用 LINE 內建瀏覽器）。</div></li>',
-      '      <li class="step-item"><span class="step-num" style="background:var(--coral);">2</span><div>點擊螢幕最下方正中央的 <strong>「分享」按鈕</strong>（方框向上箭頭圖示）。</div></li>',
-      '      <li class="step-item"><span class="step-num" style="background:var(--coral);">3</span><div>往下滑點選 <strong>「加入主畫面」</strong> → 右上角按「新增」，桌面立刻出現「Jalin重訓」獨立全螢幕 App！</div></li>',
-      '    </ol>',
-      '  </div>',
-      '</div>',
-      '<div class="cue-box breath" style="margin-top:12px;">',
-      '  <div class="cue-box-title">💻 電腦離線直開提醒</div>',
-      '  <p>在電腦上直接雙擊 <code>index.html</code>（不需任何 <code>.bat</code>），系統會自動切換成「呼吸節奏示範影片」類 YouTube 播放器；若點選 YouTube 影片，也會直接於站內播放而不會另開分頁（建議上架至 GitHub Pages 等 HTTPS 網址以確保所有 YouTube 影片皆可順暢內嵌）。</p>',
-      '</div>'
-    ].join('');
-  }
-
-  function openInstallModal() {
-    const modal = document.getElementById('install-modal');
-    const body = document.getElementById('install-modal-body');
-    if (!modal || !body) return;
-    body.innerHTML = buildInstallGuideHtml();
-    modal.classList.remove('hidden');
-  }
-
-  function closeInstallModal() {
-    document.getElementById('install-modal')?.classList.add('hidden');
-  }
-
   function render() {
     runCleanup();
     syncNavUI();
-    updateEnvBadge();
 
     const main = document.getElementById('app-main');
     if (!main) return;
@@ -930,12 +977,6 @@ window.JalinApp = window.JalinApp || {};
       btn.addEventListener('click', () => {
         navigateTo(btn.getAttribute('data-nav'));
       });
-    });
-
-    document.getElementById('open-install-btn')?.addEventListener('click', openInstallModal);
-    document.getElementById('close-install-btn')?.addEventListener('click', closeInstallModal);
-    document.getElementById('install-modal')?.addEventListener('click', (e) => {
-      if (e.target.id === 'install-modal') closeInstallModal();
     });
 
     render();

@@ -1,7 +1,7 @@
 {
   "name": "Jalin 科學康復重訓｜David Miao 核心 × 居家重訓",
   "short_name": "Jalin重訓",
-  "description": "專為 46 歲居家女性設計：David Miao 金剛熊說康復呼吸核心結合科學實證重訓、保加利亞分腿蹲與 Zone 2 有氧課表。",
+  "description": "居家科學康復重訓：David Miao 金剛熊說康復呼吸核心結合科學實證重訓、保加利亞分腿蹲與 Zone 2 有氧課表。",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta name="description" content="專為 46 歲姊姊打造的居家科學康復重訓與有氧課表：結合 David Miao 金剛熊說康復呼吸核心、保加利亞分腿蹲與站內類 YouTube 影片播放。">
+  <meta name="description" content="居家科學康復重訓與有氧課表：結合 David Miao 金剛熊說康復呼吸核心、保加利亞分腿蹲與站內類 YouTube 影片播放。">
 
   <!-- iPhone & PWA App Capabilities -->
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -40,18 +40,14 @@
 
         <nav class="desktop-nav" aria-label="主導覽">
           <button type="button" class="nav-pill active" data-nav="home">今日總覽</button>
-          <button type="button" class="nav-pill" data-nav="workouts">3日重訓課表</button>
+          <button type="button" class="nav-pill" data-nav="workouts">3日重訓＆週計畫</button>
           <button type="button" class="nav-pill" data-nav="rehab">呼吸＆金剛熊核心</button>
-          <button type="button" class="nav-pill" data-nav="cardio">有氧＆週計劃</button>
-          <button type="button" class="nav-pill" data-nav="progress">紀錄＆iPhone App</button>
+          <button type="button" class="nav-pill" data-nav="cardio">Zone 2 有氧</button>
+          <button type="button" class="nav-pill" data-nav="progress">訓練紀錄</button>
         </nav>
 
         <div class="header-actions">
-          <span id="env-badge" class="env-badge" title="影片播放模式狀態"></span>
           <button type="button" id="font-scale-btn" class="font-scale-btn" aria-label="切換字體大小">A+ 舒適大字</button>
-          <button type="button" id="open-install-btn" class="install-pill-btn" aria-label="iPhone 安裝手機 App 教學">
-            <span class="install-dot"></span>iPhone App
-          </button>
         </div>
       </div>
     </header>
@@ -126,7 +122,7 @@
       </button>
       <button type="button" class="mobile-tab" data-nav="workouts">
         <span class="tab-ico" aria-hidden="true">🏋️‍♀️</span>
-        <span class="tab-txt">重訓課表</span>
+        <span class="tab-txt">重訓週表</span>
       </button>
       <button type="button" class="mobile-tab" data-nav="rehab">
         <span class="tab-ico" aria-hidden="true">🌬️</span>
@@ -134,30 +130,20 @@
       </button>
       <button type="button" class="mobile-tab" data-nav="cardio">
         <span class="tab-ico" aria-hidden="true">❤️</span>
-        <span class="tab-txt">有氧週表</span>
+        <span class="tab-txt">有氧慢跑</span>
       </button>
       <button type="button" class="mobile-tab" data-nav="progress">
-        <span class="tab-ico" aria-hidden="true">📱</span>
-        <span class="tab-txt">紀錄App</span>
+        <span class="tab-ico" aria-hidden="true">📋</span>
+        <span class="tab-txt">訓練紀錄</span>
       </button>
     </nav>
-  </div>
-
-  <!-- iPhone Safari Install Modal -->
-  <div id="install-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="install-modal-title">
-    <div class="modal-card">
-      <div class="modal-header">
-        <h3 id="install-modal-title">把「Jalin 康復重訓」裝進姊姊的 iPhone</h3>
-        <button type="button" class="modal-close" id="close-install-btn" aria-label="關閉視窗">✕</button>
-      </div>
-      <div id="install-modal-body" class="modal-body"></div>
-    </div>
   </div>
 
   <!-- Classic sequential scripts (works on BOTH file:// and https:// without .bat) -->
   <script src="js/data.js"></script>
   <script src="js/motion-player.js"></script>
   <script src="js/video-component.js"></script>
+  <script src="js/qiuqiu-animator.js"></script>
   <script src="js/breathing-lab.js"></script>
   <script src="js/app.js"></script>
 </body>

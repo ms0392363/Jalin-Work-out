@@ -2,7 +2,7 @@ window.JalinApp = window.JalinApp || {};
 
 window.JalinApp.DATA = {
   profile: {
-    name: '姊姊專屬康復重訓計畫',
+    name: '居家科學康復重訓計畫',
     age: 46,
     heightCm: 151,
     weightKg: 46,
@@ -27,15 +27,15 @@ window.JalinApp.DATA = {
         detail: '肌電圖（sEMG）實證對臀大肌、股四頭肌與臀中肌激活高於傳統雙腳深蹲。搭配 151cm 專屬椅高微調與身體前傾 25°，把力量精準引導到臀部而不磨損膝蓋與盆底肌。'
       },
       {
-        title: '46 歲圍絕經期護骨與抗肌少處方（WHO / ACSM / LIFTMOR）',
-        detail: '每週 3 天非連續日漸進負重訓練，搭配每週 90–120 分鐘低衝擊 Zone 2 有氧與輕度足跟衝擊（Heel Drops），有效維持雌激素波動期的骨質密度與基礎代謝。'
+        title: '護骨與抗肌少阻力處方（WHO / ACSM / LIFTMOR）',
+        detail: '每週 3 天非連續日漸進負重訓練，搭配每週 90–120 分鐘低衝擊 Zone 2 有氧與輕度足跟衝擊（Heel Drops），有效維持骨質密度與基礎代謝。'
       }
     ]
   },
 
   weeklySchedule: [
     { day: '週一', type: 'strength', workoutId: 'day1', title: '重訓 A｜臀腿主導＋保加利亞分腿蹲', meta: '60 分鐘・下肢與推拉基礎' },
-    { day: '週二', type: 'cardio', workoutId: null, title: 'Zone 2 有氧｜180 步頻居家超慢跑', meta: '30–40 分鐘・心率 105–122' },
+    { day: '週二', type: 'cardio', workoutId: null, title: 'Zone 2 有氧｜居家超慢跑（可調步頻）', meta: '30–40 分鐘・心率 105–122' },
     { day: '週三', type: 'strength', workoutId: 'day2', title: '重訓 B｜美背肩袖＋抗旋轉核心', meta: '60 分鐘・改善圓肩與腰痛' },
     { day: '週四', type: 'cardio', workoutId: null, title: 'Zone 2 有氧｜戶外快走或踏步', meta: '30–40 分鐘・輕鬆可對話' },
     { day: '週五', type: 'strength', workoutId: 'day3', title: '重訓 C｜全身整合＋彈力帶分腿蹲', meta: '60 分鐘・單腳進階負重' },
@@ -152,7 +152,7 @@ window.JalinApp.DATA = {
       bonusVideos: [],
       breathing: '髖鉸鏈：吸氣時維持腹壓、將屁股水平往後推；吐氣時臀部夾緊站直。提踵輕落：吸氣墊起腳尖，吐氣微震動般輕落腳跟（不鎖死膝蓋）。',
       rehabNote: '先學會用「髖關節折疊」而非「彎腰」，保加利亞分腿蹲的前傾角度才會精準落在臀肌上。',
-      scienceNote: '46 歲女性專屬護骨處方：溫和的腳跟落地地面反作用力可刺激髖部與股骨頸成骨細胞活性。',
+      scienceNote: '居家護骨處方：溫和的腳跟落地地面反作用力可刺激髖部與股骨頸成骨細胞活性。',
       steps: [
         '雙腳與髖同寬，雙手插腰或輕撫大腿前側，膝微彎鎖定角度。',
         '吸氣把臀部往後牆推，背部保持平直直到大腿後側微緊繃，吐氣起身。',
@@ -503,7 +503,7 @@ window.JalinApp.DATA = {
       ],
       breathing: '【吸氣 3 秒下蹲】鼻子深吸維持 360° 腹壓，軀幹微前傾 20°–25°；【底部穩壓 1 秒】保持膝蓋對齊第二腳趾不內夾；【吐氣 2 秒推起】抵抗彈力帶越往上越強的張力，口吐氣同時由前腳臀腿全力蹬直（絕不憋氣鎖喉）。',
       rehabNote: '【漸進負荷聰明選】第 1–2 週請先用「單手/雙手拿 1kg 啞鈴」熟悉平衡；第 3 週起將 15kg 彈力帶踩在前腳足弓下，雙手握帶垂於體側（較穩）或掛至肩上（進階）。因彈力帶在站起頂峰阻力最大，可把臀大肌收縮效率再拉高一個層次！',
-      scienceNote: '結合單腳力學優勢與彈力帶漸進變阻（Accommodating Resistance），在 46 歲居家無大槓鈴環境中依然能達到足夠的成骨機械張力與肌肥大刺激。',
+      scienceNote: '結合單腳力學優勢與彈力帶漸進變阻（Accommodating Resistance），在居家無大槓鈴環境中依然能達到足夠的成骨機械張力與肌肥大刺激。',
       steps: [
         '椅子靠牆，先將 15kg 彈力帶踩在前腳足弓正下方，確認左右張力對稱。',
         '後腳腳尖輕放椅緣，雙手緊握彈力帶兩端垂於大腿兩側（或先用 1kg 啞鈴替代）。',
@@ -734,7 +734,7 @@ window.JalinApp.DATA = {
         { id: 'cGCjqeXDqNk', label: '90/90 躺姿呼吸收操', title: '90 90躺姿呼吸', channel: '練健康 LKK Wellness', duration: '01:07' }
       ],
       breathing: '最後 90 秒將小腿放回椅子呈 90/90 仰臥，閉眼進行「4 秒鼻吸 → 2 秒輕停 → 7 秒絲線般慢吐」，讓心率降回靜止狀態、完成今日自律神經重整。',
-      rehabNote: '「有始有終的呼吸閉環」：以 90/90 呼吸開啟重訓，也以長吐氣 90/90 呼吸收尾，對於 46 歲女性的睡眠品質與肌肉修復極為關鍵。',
+      rehabNote: '「有始有終的呼吸閉環」：以 90/90 呼吸開啟重訓，也以長吐氣 90/90 呼吸收尾，對於睡眠品質與肌肉修復極為關鍵。',
       scienceNote: '延長呼氣時間（吸吐比約 1:1.75）可顯著提升心率變異度（HRV）並促進重訓後合成代謝恢復。',
       steps: [
         '前臂輕貼門框或牆角呈 90°，同側腳向前微踏半步打開胸前肌群，每側 45 秒。',
@@ -747,14 +747,14 @@ window.JalinApp.DATA = {
     cardio_slowjog: {
       id: 'cardio_slowjog',
       phase: 'cardio',
-      name: 'Zone 2 居家 180 步頻超慢跑／快走',
-      enName: 'Zone 2 180 BPM Slow Jogging / Brisk Walk',
-      equipment: ['瑜珈墊（赤腳或穿緩衝運動鞋）', '內建 180 BPM 節拍器'],
+      name: 'Zone 2 居家可調步頻超慢跑／快走',
+      enName: 'Zone 2 Adjustable BPM Slow Jogging / Brisk Walk',
+      equipment: ['瑜珈墊（赤腳或穿緩衝運動鞋）', '內建可調式節拍器（168 / 172 / 180 BPM）'],
       durationLabel: '30–40 分鐘（可從 20 分起步）',
       sets: 1,
       reps: '20–40 分鐘連續有氧',
       restSec: 0,
-      tempo: '180 步/分鐘・微笑鼻呼吸',
+      tempo: '168–180 步/分鐘・微笑鼻呼吸',
       anim: 'slowJogging',
       youtubeId: 'YQGfUEv2ewo',
       youtubeTitle: '節拍超慢跑 180bpm／30分鐘節拍器跟練',
@@ -766,9 +766,9 @@ window.JalinApp.DATA = {
       ],
       breathing: '【鼻吸鼻吐或 2 吸 2 吐節奏】維持「能輕鬆講完整句話（Talk Test）」的強度！一但喘到需要張大嘴急促呼吸，代表超過 Zone 2、立刻微調成快走或縮小步幅。',
       rehabNote: '微屈膝、前腳掌先輕著地再順勢落跟，腳步聲越輕越好！不彈跳、不震膝蓋，卻能給下肢骨骼最溫和有效的衝擊養分。',
-      scienceNote: '46 歲專屬 Zone 2 心率區間為 105–122 bpm（最大心率 220-46=174 的 60%–70%），在不拉高壓力荷爾蒙皮質醇的前提下最大化粒線體功能與脂肪代謝。',
+      scienceNote: 'Zone 2 心率區間為 105–122 bpm（能順暢對話的強度），在不拉高壓力荷爾蒙皮質醇的前提下最大化粒線體功能與脂肪代謝。',
       steps: [
-        '打開本頁內建「180 BPM 節拍器」或播放上方 30 分鐘跟練影片。',
+        '打開本頁內建「可調式超慢跑節拍器（168 / 172 / 180 快捷鍵）」或播放上方 30 分鐘跟練影片。',
         '膝蓋微彎保持彈性（像彈簧），身體直立微前傾，小碎步跟著節拍落地。',
         '跑完別忘了做 3 分鐘小腿與大腿前側伸展並補充水分。'
       ]
