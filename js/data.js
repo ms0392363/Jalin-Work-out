@@ -304,9 +304,9 @@ window.JalinApp.DATA = {
     ex_bridge: {
       id: 'ex_bridge',
       phase: 'main',
-      name: '彈力帶雙腳／單腳臀橋',
-      enName: 'Banded Glute Bridge (Bilateral to Single-Leg)',
-      equipment: ['瑜珈墊', '15kg 彈力帶'],
+      name: '雙腳／單腳臀橋',
+      enName: 'Glute Bridge (Bilateral to Single-Leg)',
+      equipment: ['瑜珈墊'],
       durationLabel: '約 7 分鐘',
       sets: 3,
       reps: '雙腳 15 下 或 單腳每側 10 下',
@@ -322,10 +322,10 @@ window.JalinApp.DATA = {
         { id: 'uz1EYLh37A0', label: '全人物理治療所', title: '利用橋式搶救核心及臀肌', channel: '全人物理治療所', duration: '02:05' }
       ],
       breathing: '躺姿先鼻吸 360° 腹壓，腰貼墊；「吐氣時先輕捲一點尾椎」、夾緊臀部將骨盆推起至肩髖膝成一直線，肋骨絕不向上頂開（避免變成折腰動作）；吸氣有控制地放回。',
-      rehabNote: '把 15kg 彈力帶套在膝蓋上方或橫跨髖部雙手壓地固定。若大腿後側抽筋，代表腳跟放太遠或臀肌沒啟動，把腳跟往屁股方向收回半步！',
+      rehabNote: '若感覺大腿後側容易抽筋，代表腳跟放太遠或臀肌沒啟動，把腳跟往屁股方向收回半步，發力時先感受臀部收緊再推起！',
       scienceNote: '低脊柱負荷下獲得極佳臀大肌頂峰張力，改善「久坐臀肌失憶症」與骨盆前傾。',
       steps: [
-        '仰臥屈膝踩穩地板（腳跟離臀約一個半腳掌距離），15kg 彈力帶可環套雙膝上方微向外撐開。',
+        '仰臥屈膝踩穩地板（腳跟離臀約一個半腳掌距離），雙腳與髖同寬、雙手輕放身體兩側。',
         '吐氣啟動下腹與臀肌將髖部抬離地面，頂峰停留 2 秒感受臀部緊實（不靠腰拱起）。',
         '吸氣一節一節放回墊面。第 4 週起可進階為單腳臀橋。'
       ]

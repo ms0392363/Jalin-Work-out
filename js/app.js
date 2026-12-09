@@ -267,7 +267,7 @@ window.JalinApp = window.JalinApp || {};
       p.principles
         .map(
           (pr, i) =>
-            '<div class="roadmap-card ' + (i === 0 ? 'current' : '') + '">' +
+            '<div class="roadmap-card current">' +
             '<h3 style="margin:0 0 8px;font-size:1.05rem;color:var(--sage-dark);">' + escapeHtml(pr.title) + '</h3>' +
             '<p style="margin:0;font-size:0.9rem;color:var(--ink-muted);">' + escapeHtml(pr.detail) + '</p>' +
             '</div>'
@@ -655,7 +655,7 @@ window.JalinApp = window.JalinApp || {};
       ns.DATA.roadmap
         .map(
           (r, i) =>
-            '<div class="roadmap-card ' + (i === 0 ? 'current' : '') + '">' +
+            '<div class="roadmap-card current">' +
             '<span class="chip sage" style="margin-bottom:8px;">' + escapeHtml(r.badge) + '</span>' +
             '<h3 style="margin:0 0 8px;font-size:1.05rem;color:var(--ink);">' + escapeHtml(r.phase) + '</h3>' +
             '<ul style="margin:0;padding-left:18px;font-size:0.9rem;color:var(--ink-muted);">' +
@@ -712,8 +712,8 @@ window.JalinApp = window.JalinApp || {};
       '<h2 class="section-title" style="margin-bottom:10px;">David Miao | 金剛熊說康復｜三大呼吸與核心鐵律</h2>',
       '<div class="roadmap-grid">',
       '  <div class="roadmap-card current"><h3 style="margin:0 0 6px;font-size:1.02rem;color:var(--sage-dark);">1. 不懂呼吸＝訓練內傷</h3><p style="margin:0;font-size:0.9rem;color:var(--ink-muted);">訓練時聳肩吸氣或拼命憋氣，會讓壓力集中到頸椎與腰椎。吸氣要讓橫膈膜向下沉、肋骨 360° 撐開。</p></div>',
-      '  <div class="roadmap-card"><h3 style="margin:0 0 6px;font-size:1.02rem;color:var(--sage-dark);">2. 不要過度死命收小腹</h3><p style="margin:0;font-size:0.9rem;color:var(--ink-muted);">過度 Draw-in 凹肚會鎖死橫膈膜活動。正確的核心是「肋骨下緣對齊骨盆」，保持像充飽氣的易開罐般的 360° 剛性。</p></div>',
-      '  <div class="roadmap-card"><h3 style="margin:0 0 6px;font-size:1.02rem;color:var(--sage-dark);">3. 保護女性盆底肌的臀腿呼吸</h3><p style="margin:0;font-size:0.9rem;color:var(--ink-muted);">做保加利亞分腿蹲與深蹲向上推起時，配合口吐氣並感覺會陰／盆底肌柔和上提，絕不往下鼓肚硬壓。</p></div>',
+      '  <div class="roadmap-card current"><h3 style="margin:0 0 6px;font-size:1.02rem;color:var(--sage-dark);">2. 不要過度死命收小腹</h3><p style="margin:0;font-size:0.9rem;color:var(--ink-muted);">過度 Draw-in 凹肚會鎖死橫膈膜活動。正確的核心是「肋骨下緣對齊骨盆」，保持像充飽氣的易開罐般的 360° 剛性。</p></div>',
+      '  <div class="roadmap-card current"><h3 style="margin:0 0 6px;font-size:1.02rem;color:var(--sage-dark);">3. 保護女性盆底肌的臀腿呼吸</h3><p style="margin:0;font-size:0.9rem;color:var(--ink-muted);">做保加利亞分腿蹲與深蹲向上推起時，配合口吐氣並感覺會陰／盆底肌柔和上提，絕不往下鼓肚硬壓。</p></div>',
       '</div>'
     ].join('');
     stack.appendChild(rulesCard);

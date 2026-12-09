@@ -786,7 +786,6 @@ window.JalinApp = window.JalinApp || {};
         drawLimb(ctx, knee[0], knee[1], foot[0], foot[1], 12, bodyCol);
         drawIapBelt(ctx, (sh[0] + hipX) * 0.5, (sh[1] + hipY) * 0.5, b, 1.3);
         drawHead(ctx, sh[0] - 22, sh[1] - 4, 14, -1);
-        drawBand(ctx, [[knee[0] - 18, knee[1] + 12], [knee[0] + 6, knee[1] + 16]], 0.7);
         break;
       }
 
