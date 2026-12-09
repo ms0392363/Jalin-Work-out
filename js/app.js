@@ -79,9 +79,29 @@ window.JalinApp = window.JalinApp || {};
       (window.location.protocol === 'https:' ||
         window.location.hostname === 'localhost' ||
         window.location.hostname === '127.0.0.1');
-    if (canSW) {
-      navigator.serviceWorker.register('./sw.js').catch(function () {});
-    }
+    if (!canSW) return;
+
+    const hadController = !!navigator.serviceWorker.controller;
+    let swRefreshing = false;
+
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (hadController && !swRefreshing) {
+        swRefreshing = true;
+        window.location.reload();
+      }
+    });
+
+    navigator.serviceWorker
+      .register('./sw.js', { updateViaCache: 'none' })
+      .then((reg) => {
+        reg.update().catch(function () {});
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState === 'visible') {
+            reg.update().catch(function () {});
+          }
+        });
+      })
+      .catch(function () {});
   }
 
   function navigateTo(tab, options) {
@@ -455,7 +475,7 @@ window.JalinApp = window.JalinApp || {};
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'day-switch-btn' + (dKey === w.id ? ' active' : '');
-      btn.innerHTML = '<span class="d-label">' + escapeHtml(dw.label) + '</span><span class="d-name">' + (dKey === 'day1' ? '⭐臀腿分腿蹲' : dKey === 'day2' ? '美背肩袖核心' : '⭐彈力帶進階') + '</span>';
+      btn.innerHTML = '<span class="d-label">' + escapeHtml(dw.label) + '</span><span class="d-name">' + (dKey === 'day1' ? '⭐臀腿分腿蹲' : dKey === 'day2' ? '美背肩袖核心' : '⭐全身整合力') + '</span>';
       btn.addEventListener('click', () => {
         state.activeDay = dKey;
         saveState();
@@ -469,7 +489,7 @@ window.JalinApp = window.JalinApp || {};
     const workoutIntroMsgs = {
       day1: '今天有必練保加利亞分腿蹲！先做 360° 呼吸開機，每完成一組勾起來球球會舉手歡呼喔 🐾',
       day2: '美背肩袖與核心日～記得收下巴、肩膀遠離耳朵，球球在旁邊幫妳加油 🐾',
-      day3: '15kg 彈力帶進階挑戰日！穩住離心 3 秒下放，球球陪妳一起數 1、2、3 💛'
+      day3: '全身整合力量訓練日！穩住保加利亞分腿蹲、啞鈴小腿提踵與坐姿划船，球球陪妳一起數 1、2、3 💛'
     };
     const defaultWorkoutMsg =
       prog.pct === 100
@@ -814,7 +834,7 @@ window.JalinApp = window.JalinApp || {};
       '  <div class="stat-card"><div class="stat-label">累計完成重訓次數</div><div class="stat-value">' + state.completedWorkouts.length + ' 次</div><div class="stat-note">建議每週穩定 3 次</div></div>',
       '  <div class="stat-card"><div class="stat-label">本週有氧時間</div><div class="stat-value">' + state.cardioMinutes + ' 分</div><div class="stat-note">目標 90–120 分鐘</div></div>',
       '  <div class="stat-card"><div class="stat-label">Day 1 / Day 2 組數</div><div class="stat-value">' + d1.pct + '% / ' + d2.pct + '%</div><div class="stat-note">即時組數進度</div></div>',
-      '  <div class="stat-card"><div class="stat-label">Day 3 彈力帶進階</div><div class="stat-value">' + d3.pct + '%</div><div class="stat-note">包含彈力帶分腿蹲</div></div>',
+      '  <div class="stat-card"><div class="stat-label">Day 3 全身整合</div><div class="stat-value">' + d3.pct + '%</div><div class="stat-note">包含保加利亞分腿蹲與小腿提踵</div></div>',
       '</div>',
       '<div style="margin-top:16px;">',
       '  <label for="sister-notes" style="display:block;font-size:0.92rem;font-weight:700;margin-bottom:6px;">身體回饋＆訓練小筆記（例如：保加利亞分腿蹲今天穩定度更好了）</label>',

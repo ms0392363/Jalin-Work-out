@@ -139,7 +139,8 @@ window.JalinApp = window.JalinApp || {};
       animType === 'bilateralBandRow' ||
       animType === 'singleArmBandRow' ||
       animType === 'bandChestPress' ||
-      animType === 'kneeSidePlank';
+      animType === 'kneeSidePlank' ||
+      animType === 'calfRaise';
 
     if (isExhaleEffortFirst) {
       if (repTime < 2.2) {
@@ -696,6 +697,53 @@ window.JalinApp = window.JalinApp || {};
         drawHead(ctx, sh[0] + 18, sh[1] - 16, 14, 1);
         drawLimb(ctx, sh[0], sh[1] + 4, elbow[0], elbow[1], 10, bodyCol);
         drawLimb(ctx, elbow[0], elbow[1], hand[0], hand[1], 9, bodyCol);
+        break;
+      }
+
+      case 'kneelingPushUp': {
+        drawMat(ctx, w * 0.16, floorY - 4, w * 0.84);
+        const foot = [w * 0.22, floorY - 24];
+        const knee = [w * 0.34, floorY - 10];
+        const hand = [w * 0.66, floorY - 8];
+        const sh = [lerp(w * 0.64, w * 0.67, p), lerp(floorY - 88, floorY - 42, p)];
+        const hip = [lerp(knee[0], sh[0], 0.48), lerp(knee[1], sh[1], 0.48)];
+        const elbow = [lerp(sh[0] - 4, sh[0] - 24, p), lerp((sh[1] + hand[1]) * 0.5, hand[1] - 28, p)];
+
+        drawTargetGlow(ctx, sh[0] - 8, sh[1] + 10, 30, 0.4 + 0.6 * p);
+        drawLimb(ctx, foot[0], foot[1], knee[0], knee[1], 12, bodyCol);
+        drawLimb(ctx, knee[0], knee[1], hip[0], hip[1], 15, bodyCol);
+        drawLimb(ctx, hip[0], hip[1], sh[0], sh[1], 20, bodyCol);
+        drawIapBelt(ctx, (hip[0] + sh[0]) * 0.5, (hip[1] + sh[1]) * 0.5, b, 1.1);
+        drawHead(ctx, sh[0] + 18, sh[1] - 10, 14, 1);
+        drawLimb(ctx, sh[0], sh[1] + 4, elbow[0], elbow[1], 10, bodyCol);
+        drawLimb(ctx, elbow[0], elbow[1], hand[0], hand[1], 9, bodyCol);
+        drawJoint(ctx, elbow[0], elbow[1], 4.5, '#FFFFFF');
+        break;
+      }
+
+      case 'calfRaise': {
+        const heelLift = lerp(0, 24, p);
+        const toe = [cx + 16, floorY - 4];
+        const heel = [cx - 8, floorY - 4 - heelLift];
+        const ankle = [cx - 2, floorY - 12 - heelLift];
+        const knee = [cx + 2, floorY - 84 - heelLift];
+        const hip = [cx - 2, floorY - 156 - heelLift];
+        const sh = [cx, floorY - 238 - heelLift];
+
+        drawTargetGlow(ctx, (ankle[0] + knee[0]) * 0.5 - 6, (ankle[1] + knee[1]) * 0.5, 30, 0.4 + 0.6 * p);
+        drawLimb(ctx, heel[0], heel[1], toe[0], toe[1], 8, bodyCol);
+        drawLimb(ctx, ankle[0], ankle[1], heel[0], heel[1], 9, bodyCol);
+        drawLimb(ctx, ankle[0], ankle[1], knee[0], knee[1], 14, bodyCol);
+        drawLimb(ctx, knee[0], knee[1], hip[0], hip[1], 16, bodyCol);
+        drawLimb(ctx, hip[0], hip[1], sh[0], sh[1], 20, bodyCol);
+        drawIapBelt(ctx, (hip[0] + sh[0]) * 0.5, (hip[1] + sh[1]) * 0.5, b, 0);
+        drawHead(ctx, sh[0] + 2, sh[1] - 24, 15, 1);
+
+        const handX = sh[0] + 4;
+        const handY = hip[1] + 18;
+        drawLimb(ctx, sh[0], sh[1] + 6, handX, handY, 10, bodyCol);
+        drawDumbbell(ctx, handX, handY);
+        drawJoint(ctx, ankle[0], ankle[1], 4.5, accentCol);
         break;
       }
 

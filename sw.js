@@ -1,16 +1,16 @@
-const CACHE_NAME = 'jalin-rehab-v10';
+const CACHE_NAME = 'jalin-rehab-v11';
 const APP_SHELL = [
   './',
   './index.html',
   './manifest.webmanifest',
-  './css/styles.css',
-  './js/data.js',
-  './js/motion-player.js',
-  './js/video-component.js',
-  './js/qiuqiu-animator.js',
-  './js/breathing-lab.js',
-  './js/real-qiuqiu-pet.js',
-  './js/app.js',
+  './css/styles.css?v=11',
+  './js/data.js?v=11',
+  './js/motion-player.js?v=11',
+  './js/video-component.js?v=11',
+  './js/qiuqiu-animator.js?v=11',
+  './js/breathing-lab.js?v=11',
+  './js/real-qiuqiu-pet.js?v=11',
+  './js/app.js?v=11',
   './assets/icon.svg',
   './assets/icon-180.png',
   './assets/icon-192.png',
@@ -52,6 +52,33 @@ self.addEventListener('fetch', (event) => {
     event.request.method !== 'GET' ||
     url.origin !== self.location.origin
   ) {
+    return;
+  }
+
+  const isCoreCodeAsset =
+    event.request.mode === 'navigate' ||
+    /\.(html|js|css|webmanifest)$/i.test(url.pathname) ||
+    url.pathname.endsWith('/');
+
+  if (isCoreCodeAsset) {
+    // Network-first for HTML/JS/CSS so deployed video & schedule updates apply immediately across web & PWA
+    event.respondWith(
+      fetch(event.request.url, { cache: 'no-cache' })
+        .then((response) => {
+          if (response && response.status === 200 && response.type === 'basic') {
+            const clone = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+          }
+          return response;
+        })
+        .catch(() =>
+          caches.match(event.request).then((cached) => {
+            if (cached) return cached;
+            if (event.request.mode === 'navigate') return caches.match('./index.html');
+            return undefined;
+          })
+        )
+    );
     return;
   }
 

@@ -3,7 +3,9 @@ window.JalinApp = window.JalinApp || {};
 (function (ns) {
   'use strict';
 
-  const CUSTOM_YT_STORAGE_KEY = 'jalin_custom_videos_v1';
+  const CUSTOM_YT_STORAGE_KEY = 'jalin_custom_videos_v2';
+  // Remove legacy v1 overrides so updated default videos apply consistently across all devices/browsers.
+  try { localStorage.removeItem('jalin_custom_videos_v1'); } catch (e) {}
   const isHttpOrigin =
     window.location.protocol === 'http:' || window.location.protocol === 'https:';
 
@@ -124,7 +126,7 @@ window.JalinApp = window.JalinApp || {};
       title: exercise.youtubeTitle,
       channel: exercise.youtubeChannel,
       duration: exercise.youtubeDuration || '',
-      start: 0,
+      start: exercise.youtubeStart || 0,
       isCustom: false
     };
 
@@ -136,7 +138,7 @@ window.JalinApp = window.JalinApp || {};
             title: bv.title,
             channel: bv.channel,
             duration: bv.duration || '',
-            start: 0,
+            start: bv.start || 0,
             isCustom: false
           }))
         : [defaultPrimary];
