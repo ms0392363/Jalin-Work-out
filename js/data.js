@@ -224,30 +224,35 @@ window.JalinApp.DATA = {
       ]
     },
 
-    ex_band_rdl: {
-      id: 'ex_band_rdl',
+    ex_band_facepull: {
+      id: 'ex_band_facepull',
       phase: 'main',
-      name: '15kg 彈力帶羅馬尼亞硬舉（RDL）',
-      enName: 'Resistance Band Romanian Deadlift',
-      equipment: ['15kg 彈力帶'],
-      durationLabel: '約 7 分鐘',
+      name: '15kg 彈力帶面拉',
+      enName: 'Resistance Band Face Pull',
+      equipment: ['15kg 彈力帶', '穩固門把／固定點'],
+      durationLabel: '約 6 分鐘',
       sets: 3,
-      reps: '12 下',
-      restSec: 75,
-      tempo: '3秒吸屈髖 - 1秒停 - 1秒吐夾臀',
-      anim: 'bandRdl',
-      youtubeId: 'tMsDlEonSAM',
-      youtubeTitle: '彈力帶硬舉 Resistance Band Deadlift',
-      youtubeChannel: '健美女大生',
-      youtubeDuration: '06:30',
-      bonusVideos: [],
-      breathing: '站直時鼻吸 360° 撐起腹壓，屏住微張力屈髖 3 秒把屁股往後推；感受大腿後側與臀大肌被拉長後，口吐氣並臀部往前推夾起，起身過程維持脊柱中立。',
-      rehabNote: '彈力帶的物理特性是「愈站直張力愈大」，剛好彌補居家沒有大重量槓鈴的缺點，強烈刺激站起頂峰時的臀大肌收縮！',
-      scienceNote: '後側鏈（膕繩肌＋臀大肌＋豎脊肌）黃金髖鉸鏈動作，保護膝關節並改善久坐骨盆肌力失衡。',
+      reps: '12–15 下',
+      restSec: 60,
+      tempo: '2秒吐拉外旋 - 1秒夾背 - 3秒吸慢回',
+      anim: 'bandFacePull',
+      youtubeId: 'G_b2kOZUOCc',
+      youtubeTitle: '彈力帶、TRX 臉拉（Face pull）：肩膀外旋練習',
+      youtubeChannel: 'Coach Hank 肌力體能訓練',
+      youtubeDuration: '01:47',
+      bonusVideos: [
+        { id: 'G_b2kOZUOCc', label: 'Coach Hank 彈力帶面拉', title: '彈力帶、TRX 臉拉（Face pull）', channel: 'Coach Hank 肌力體能訓練', duration: '01:47' },
+        { id: 'PFHBbjGErfA', label: '臉拉完整動作解析', title: '臉拉你做對了嗎？｜Face Pull 完整教學', channel: 'Kun阿錕', duration: '06:22' },
+        { id: '5FR58WVC0po', label: '1分鐘學會面拉', title: '1分鐘學會「臉拉」動作重點', channel: '女力健身 Nuli App', duration: '01:00' },
+        { id: '1s-0WtJMsu8', label: '物理治療師示範', title: 'Banded Face-pull', channel: 'Movement Physio', duration: '00:26' }
+      ],
+      breathing: '站穩後先鼻吸 360° 穩定肋骨與骨盆（避免身體後仰代償）；口吐氣將彈力帶拉向眉毛與雙耳兩側，同時做出「雙手向外翻如舉雙手投降」的肩外旋動作，頂峰停留 1 秒擠壓後肩與中下斜方肌；鼻吸 3 秒有控制地慢慢放回。',
+      rehabNote: '將 15kg 彈力帶固定在「約與臉部或上胸同高」的門把／穩固柱上（若阻力偏重可微前踏半步或抓寬一點）。David Miao 核心原則：面拉全程下肋骨內收、肩膀下沉遠離耳朵，絕不用腰椎後折或聳肩借力！',
+      scienceNote: '全球肩關節康復公認的護肩神動作，同步強化後三角肌、旋轉肌袖（棘下肌／小圓肌）與中下斜方肌，有效改善圓肩駝背並平衡上肢推拉肌力。',
       steps: [
-        '雙腳與髖同寬踩住 15kg 彈力帶中段，雙手拉緊兩側（覺得太鬆可把彈力帶雙折或握低一點）。',
-        '肩膀微向後收穩（像腋下夾住一張紙），膝蓋微彎固定 15°。',
-        '吸氣把臀部水平往後推、雙手順大腿滑到膝蓋下方，吐氣夾臀站直。'
+        '將 15kg 彈力帶固定於與臉部／上胸同高處，雙手掌心相對或微朝下抓握，後退一小步建立微張力，微屈膝站穩。',
+        '吐氣由手肘引導往外、往後拉向耳朵兩側，拉至臉旁時同步將前臂向後外旋（像舉雙手投降），手肘高度略低於或齊平肩膀。',
+        '頂峰感受後肩與上背夾緊停留 1 秒，再鼻吸 3 秒控制回放，全程身體不後仰、不聳肩。'
       ]
     },
 
@@ -541,33 +546,34 @@ window.JalinApp.DATA = {
       ]
     },
 
-    ex_1arm_row: {
-      id: 'ex_1arm_row',
+    ex_band_dual_row: {
+      id: 'ex_band_dual_row',
       phase: 'main',
-      name: '15kg 彈力帶扶椅單臂划船',
-      enName: 'Chair-Supported Single-Arm Band Row',
-      equipment: ['15kg 彈力帶', '普通穩固椅子'],
+      name: '15kg 彈力帶俯身雙臂划船',
+      enName: 'Bent-Over Bilateral Resistance Band Row',
+      equipment: ['15kg 彈力帶'],
       durationLabel: '約 7 分鐘',
       sets: 3,
-      reps: '每側 12 下',
+      reps: '12–15 下',
       restSec: 60,
       tempo: '2秒吐拉 - 1秒夾背 - 3秒吸回',
-      anim: 'singleArmBandRow',
+      anim: 'bilateralBandRow',
       youtubeId: '6jpQStLs3LM',
-      youtubeTitle: '彈力帶俯身划船練背教學',
+      youtubeTitle: '彈力帶俯身雙臂划船（練背教學）',
       youtubeChannel: 'TZ DFF',
       youtubeDuration: '00:43',
       bonusVideos: [
-        { id: '6jpQStLs3LM', label: '俯身彈力帶划船', title: '彈力帶俯身划船（練背）', channel: 'TZ DFF', duration: '00:43' },
-        { id: 'UYOklOObLUk', label: '單手划船示範', title: '跪姿彈力帶單手划船', channel: '山姆伯伯工作坊', duration: '00:13' }
+        { id: '6jpQStLs3LM', label: '俯身雙臂划船示範', title: '彈力帶俯身划船（練背）', channel: 'TZ DFF', duration: '00:43' },
+        { id: 'voc5wOhon-A', label: '科學力線練背三招', title: '彈力繩練背三招，用科學力線提升練背成效', channel: '林勁瑋 x 大腦優先教練學院', duration: '07:46' },
+        { id: 'h9iN9flDpI0', label: '坐姿雙臂划船參考', title: '強化背肌「彈力帶划船」學起來', channel: '早安健康', duration: '02:20' }
       ],
-      breathing: '一手穩扶椅面維持脊柱平直、鼻吸建立核心穩定；吐氣時用闊背肌帶動手肘「往後褲袋方向劃弧拉起」，不轉動骨盆與肩膀借力，吸氣 3 秒緩慢下放。',
-      rehabNote: '扶椅支撐能大幅降低下背疲勞，而且單側拉力比雙手更適合 15kg 彈力帶發揮「單邊抗旋轉＋背肌全行程收縮」效果！',
-      scienceNote: '單側水平拉動有助修正左右背肌不對稱，同時鍛鍊闊背肌與核心抗旋轉能力。',
+      breathing: '雙腳踩穩彈力帶、髖鉸鏈前傾約 45° 並先鼻吸 360° 撐起腹壓護腰；口吐氣時雙臂對稱將手肘「沿身體兩側往後褲袋方向拉起」，頂峰停留 1 秒感受雙側肩胛內收夾背；鼻吸 3 秒有控制地慢慢放回。',
+      rehabNote: '保持頸椎與下背呈一直線（收下巴看斜前方地板），雙腳踩越寬阻力越大、踩窄一點較輕鬆；若覺得不夠緊可握低一點或交叉抓握，確保雙側背肌對稱發力、絕不用下背甩動代償！',
+      scienceNote: '雙側水平拉動結合髖鉸鏈核心穩定，同步強化闊背肌、菱形肌、中下斜方肌與後側鏈脊柱抗屈曲肌力。',
       steps: [
-        '左腳在前踩住 15kg 彈力帶、左手穩撐椅面，背部打平與地面約呈 45°。',
-        '右手握緊彈力帶（調整握距讓底部已有微張力），肩膀不垂垮。',
-        '吐氣將右手肘拉向腰際，感受背部擠壓 1 秒後再吸氣慢放。'
+        '雙腳與髖同寬穩穩踩住 15kg 彈力帶中段，微屈膝、臀部後推做髖鉸鏈使上半身前傾約 45°。',
+        '雙手對稱抓握彈力帶兩端（調整握距使底部即有微張力），收緊核心維持背部平直、不圓背不聳肩。',
+        '吐氣雙臂同時將手肘往腰際斜後方拉起，感受雙側背部夾緊 1 秒後再鼻吸 3 秒慢放。'
       ]
     },
 
@@ -783,7 +789,7 @@ window.JalinApp.DATA = {
       duration: '約 60 分鐘',
       focus: '建立單腳穩定、臀大肌啟動、腹內壓呼吸控制與上肢基礎推拉',
       warmupIds: ['wu_breath', 'wu_catcow', 'wu_openbook', 'wu_hinge'],
-      mainIds: ['ex_bss_glute', 'ex_deadbug', 'ex_band_rdl', 'ex_pushup', 'ex_band_row'],
+      mainIds: ['ex_bss_glute', 'ex_deadbug', 'ex_band_facepull', 'ex_pushup', 'ex_band_row'],
       cooldownIds: ['cd_hipflexor', 'cd_piriformis', 'cd_childpose', 'cd_chest_rec']
     },
     day2: {
@@ -801,9 +807,9 @@ window.JalinApp.DATA = {
       label: 'Day 3｜週五',
       title: '全身整合力量 ＋ 彈力帶保加利亞分腿蹲進階',
       duration: '約 60 分鐘',
-      focus: '15kg 彈力帶漸進負重刺激骨密度、單臂抗旋轉划船與護腰側棒式',
+      focus: '15kg 彈力帶漸進負重刺激骨密度、俯身雙臂划船與護腰側棒式',
       warmupIds: ['wu_breath', 'wu_catcow', 'wu_openbook', 'wu_hinge'],
-      mainIds: ['ex_bss_band', 'ex_band_squat', 'ex_1arm_row', 'ex_chest_press', 'ex_sideplank'],
+      mainIds: ['ex_bss_band', 'ex_band_squat', 'ex_band_dual_row', 'ex_chest_press', 'ex_sideplank'],
       cooldownIds: ['cd_hipflexor', 'cd_piriformis', 'cd_childpose', 'cd_chest_rec']
     }
   },

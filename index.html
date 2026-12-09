@@ -56,7 +56,22 @@
     <main id="app-main" class="app-main" aria-live="polite"></main>
 
     <!-- Persistent Bottom-Right Quick Timer Dock (60 / 90 / 120 / 150 / 180 + Free Zoom) -->
-    <aside id="quick-timer-dock" class="quick-timer-dock" aria-label="快捷倒數計時器">
+    <aside id="quick-timer-dock" class="quick-timer-dock" aria-label="真實球球與快捷倒數計時器">
+      <!-- Persistent 100% Real-Photo Living Desktop-Pet QiuQiu (Walks/Runs/Sits/Lies/Wags above timer across all tabs) -->
+      <div id="real-qiuqiu-dock" class="real-qq-dock" aria-label="100% 真實球球常駐互動陪練區">
+        <div id="real-qq-bubble" class="real-qq-bubble hidden" role="status" aria-live="polite">
+          <div class="real-qq-bubble-head">
+            <span class="real-qq-badge">🐾 球球打氣</span>
+            <button type="button" id="real-qq-bubble-close" class="real-qq-bubble-close" aria-label="收起目前語錄" title="收起語錄">✕</button>
+          </div>
+          <div id="real-qq-quote" class="real-qq-quote"></div>
+        </div>
+        <div class="real-qq-runway">
+          <canvas id="real-qq-pet-canvas" class="real-qq-pet-canvas" width="286" height="104" aria-label="100% 真實去背球球正在計時器上方散步與搖尾巴"></canvas>
+          <button type="button" id="real-qq-hit-btn" class="real-qq-hit-btn" aria-label="點擊真實球球開心跳躍並聽加油語錄" title="點球球開心跳起＋聽加油語錄"></button>
+        </div>
+      </div>
+
       <div id="qt-dock-pill" class="qt-dock-pill">
         <!-- Idle 5-Preset Quick Strip -->
         <div id="qt-idle-bar" class="qt-idle-bar">
@@ -145,6 +160,7 @@
   <script src="js/video-component.js"></script>
   <script src="js/qiuqiu-animator.js"></script>
   <script src="js/breathing-lab.js"></script>
+  <script src="js/real-qiuqiu-pet.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

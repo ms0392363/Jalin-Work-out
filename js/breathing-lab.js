@@ -467,9 +467,8 @@ window.JalinApp = window.JalinApp || {};
   const SLOWJOG_CHECKPOINT_KEY = 'jalin_slowjog_checkpoint_v1';
 
   const QIUQIU_MODES = {
-    bandana: { label: '💛 黃領巾動畫球球', type: 'anim', outfit: 'bandana' },
-    harness: { label: '💙 灰藍背帶動畫球球', type: 'anim', outfit: 'harness' },
-    video: { label: '🎬 本尊實拍影片', type: 'video', src: 'assets/qiuqiu-clip.mp4' }
+    bandana: { label: '💛 黃領巾動畫球球', outfit: 'bandana' },
+    harness: { label: '💙 灰藍背帶動畫球球', outfit: 'harness' }
   };
 
   function getQiuQiuMilestoneText(sec, running, bpm) {
@@ -541,13 +540,11 @@ window.JalinApp = window.JalinApp || {};
       '  <div class="qq-speech-bubble" id="qq-speech-bubble"></div>',
       '  <div class="qq-canvas-viewport">',
       '    <canvas id="qq-run-canvas" class="qq-run-canvas" width="600" height="230" aria-label="獨立動畫球球陪跑舞台"></canvas>',
-      '    <video id="qq-runner-video" src="assets/qiuqiu-clip.mp4" class="qq-stage-video hidden" muted loop playsinline webkit-playsinline preload="metadata"></video>',
       '  </div>',
       '  <div class="qq-stage-footer">',
       '    <div class="qq-mode-pills">',
       '      <button type="button" class="qq-mode-btn active" data-qqmode="bandana">💛 黃領巾動畫球球</button>',
       '      <button type="button" class="qq-mode-btn" data-qqmode="harness">💙 灰藍背帶動畫球球</button>',
-      '      <button type="button" class="qq-mode-btn" data-qqmode="video">🎬 本尊實拍影片</button>',
       '    </div>',
       '    <span class="qq-step-counter" id="qq-step-counter">🐾 與球球同跑：0 步</span>',
       '  </div>',
@@ -585,7 +582,6 @@ window.JalinApp = window.JalinApp || {};
 
     const stageEl = container.querySelector('#qiuqiu-run-stage');
     const runCanvas = container.querySelector('#qq-run-canvas');
-    const runnerVideo = container.querySelector('#qq-runner-video');
     const speechEl = container.querySelector('#qq-speech-bubble');
     const stepCounterEl = container.querySelector('#qq-step-counter');
     const wakeBadge = container.querySelector('#metro-wakelock-badge');
@@ -766,9 +762,6 @@ window.JalinApp = window.JalinApp || {};
 
     function syncStageSpeed() {
       if (jogAnimator) jogAnimator.setBpm(bpm);
-      if (runnerVideo) {
-        runnerVideo.playbackRate = Math.max(0.75, Math.min(1.25, bpm / 180));
-      }
     }
 
     function applyQiuMode(nextMode) {
@@ -778,23 +771,9 @@ window.JalinApp = window.JalinApp || {};
         b.classList.toggle('active', b.getAttribute('data-qqmode') === qiuMode);
       });
 
-      if (cfg.type === 'video') {
-        runCanvas.classList.add('hidden');
-        runnerVideo.classList.remove('hidden');
-        syncStageSpeed();
-        if (running) {
-          runnerVideo.play().catch(function () {});
-        } else {
-          runnerVideo.pause();
-        }
-      } else {
-        runnerVideo.pause();
-        runnerVideo.classList.add('hidden');
-        runCanvas.classList.remove('hidden');
-        if (jogAnimator) {
-          jogAnimator.setOutfit(cfg.outfit);
-          jogAnimator.triggerHop();
-        }
+      if (jogAnimator) {
+        jogAnimator.setOutfit(cfg.outfit);
+        jogAnimator.triggerHop();
       }
     }
 
@@ -837,7 +816,6 @@ window.JalinApp = window.JalinApp || {};
       stageEl.classList.remove('is-running');
       pulseEl.classList.remove('beat');
       if (jogAnimator) jogAnimator.setRunning(false);
-      runnerVideo.pause();
       toggleBtn.textContent = '▶ 開始 ' + bpm + ' BPM';
       lastMilestoneMsg = '';
       updateClockAndMilestone();
@@ -855,11 +833,6 @@ window.JalinApp = window.JalinApp || {};
       toggleBtn.textContent = '⏸ 暫停節拍';
       if (jogAnimator) jogAnimator.setRunning(true);
       requestWakeLock();
-
-      if (qiuMode === 'video') {
-        syncStageSpeed();
-        runnerVideo.play().catch(function () {});
-      }
 
       schedulerTick();
       schedulerTimer = setInterval(schedulerTick, LOOKAHEAD_MS);
@@ -879,9 +852,6 @@ window.JalinApp = window.JalinApp || {};
         lastPhaseSource = null;
         nextBeatTime = (ctx ? ctx.currentTime : performance.now() / 1000) + 0.05;
         requestWakeLock();
-        if (qiuMode === 'video') {
-          runnerVideo.play().catch(function () {});
-        }
         updateClockAndMilestone();
       }
     }

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'jalin-rehab-v7';
+const CACHE_NAME = 'jalin-rehab-v10';
 const APP_SHELL = [
   './',
   './index.html',
@@ -9,15 +9,22 @@ const APP_SHELL = [
   './js/video-component.js',
   './js/qiuqiu-animator.js',
   './js/breathing-lab.js',
+  './js/real-qiuqiu-pet.js',
   './js/app.js',
   './assets/icon.svg',
   './assets/icon-180.png',
   './assets/icon-192.png',
   './assets/icon-512.png',
-  './assets/qiuqiu-portrait.jpg',
-  './assets/qiuqiu-sit.jpg',
-  './assets/qiuqiu-scarf.jpg',
-  './assets/qiuqiu-cheer.jpg'
+  './assets/pet-walk-head.png',
+  './assets/pet-walk-torso.png',
+  './assets/pet-walk-fleg.png',
+  './assets/pet-walk-bleg.png',
+  './assets/pet-walk-tail.png',
+  './assets/pet-sit-body.png',
+  './assets/pet-sit-head.png',
+  './assets/pet-sit-tail.png',
+  './assets/pet-lie-body.png',
+  './assets/pet-lie-head.png'
 ];
 
 self.addEventListener('install', (event) => {

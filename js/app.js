@@ -972,6 +972,7 @@ window.JalinApp = window.JalinApp || {};
     registerServiceWorker();
     initFontScaleToggle();
     ns.initRestTimerControls();
+    if (ns.initRealQiuQiuDock) ns.initRealQiuQiuDock();
 
     document.querySelectorAll('[data-nav]').forEach((btn) => {
       btn.addEventListener('click', () => {

@@ -135,6 +135,8 @@ window.JalinApp = window.JalinApp || {};
       animType === 'dumbbellLateralRaise' ||
       animType === 'pallofPress' ||
       animType === 'birdDog' ||
+      animType === 'bandFacePull' ||
+      animType === 'bilateralBandRow' ||
       animType === 'singleArmBandRow' ||
       animType === 'bandChestPress' ||
       animType === 'kneeSidePlank';
@@ -593,6 +595,35 @@ window.JalinApp = window.JalinApp || {};
         break;
       }
 
+      case 'bandFacePull': {
+        // Anchor post on left at face height; athlete pulls band toward ears with external rotation
+        const anc = [w * 0.22, floorY - 224];
+        drawLimb(ctx, anc[0], floorY, anc[0], floorY - 252, 6, '#64748B');
+        const fFoot = [w * 0.56, floorY - 6];
+        const bFoot = [w * 0.68, floorY - 6];
+        const hip = [w * 0.62, floorY - 146];
+        const sh = [w * 0.62, floorY - 228];
+
+        drawLimb(ctx, bFoot[0], bFoot[1], hip[0], hip[1], 13, backCol);
+        drawLimb(ctx, fFoot[0], fFoot[1], hip[0], hip[1], 15, bodyCol);
+        drawLimb(ctx, hip[0], hip[1], sh[0], sh[1], 20, bodyCol);
+        drawIapBelt(ctx, (hip[0] + sh[0]) * 0.5, (hip[1] + sh[1]) * 0.5, b, 0);
+        drawHead(ctx, sh[0], sh[1] - 24, 15, -1);
+
+        // Elbows pull high & wide; hands externally rotate up near ears
+        const elbX = lerp(sh[0] - 34, sh[0] + 18, p);
+        const elbY = lerp(sh[1] + 6, sh[1] - 4, p);
+        const handX = lerp(sh[0] - 72, sh[0] - 4, p);
+        const handY = lerp(sh[1] + 4, sh[1] - 30, p);
+
+        drawTargetGlow(ctx, sh[0] + 4, sh[1] + 4, 30, 0.4 + 0.6 * p);
+        drawBand(ctx, [anc, [handX, handY]], p);
+        drawLimb(ctx, sh[0], sh[1] + 4, elbX, elbY, 10, bodyCol);
+        drawLimb(ctx, elbX, elbY, handX, handY, 9, accentCol);
+        drawJoint(ctx, handX, handY, 5, '#FFFFFF');
+        break;
+      }
+
       case 'hipHingeHeelDrop':
       case 'bandRdl': {
         const isBand = animType === 'bandRdl';
@@ -832,23 +863,39 @@ window.JalinApp = window.JalinApp || {};
         break;
       }
 
+      case 'bilateralBandRow':
       case 'singleArmBandRow': {
-        drawChair(ctx, w * 0.56, floorY, 74, 86, true);
-        const foot = [w * 0.44, floorY - 6];
-        const hip = [w * 0.36, floorY - 140];
-        const sh = [w * 0.56, floorY - 166];
-        drawLimb(ctx, foot[0], foot[1], hip[0], hip[1], 15, bodyCol);
-        drawLimb(ctx, hip[0], hip[1], sh[0], sh[1], 20, bodyCol);
-        drawIapBelt(ctx, (hip[0] + sh[0]) * 0.5, (hip[1] + sh[1]) * 0.5, b, 1.1);
+        // Bent-over bilateral resistance band row (both feet on band, both arms pulling symmetrically)
+        const footL = [w * 0.48, floorY - 6];
+        const footR = [w * 0.54, floorY - 6];
+        const knee = [w * 0.49, floorY - 78];
+        const hip = [w * 0.36, floorY - 142];
+        const sh = [w * 0.59, floorY - 172];
+
+        drawLimb(ctx, footR[0], footR[1], knee[0] + 6, knee[1], 13, backCol);
+        drawLimb(ctx, knee[0] + 6, knee[1], hip[0] + 4, hip[1], 14, backCol);
+        drawLimb(ctx, footL[0], footL[1], knee[0], knee[1], 14, bodyCol);
+        drawLimb(ctx, knee[0], knee[1], hip[0], hip[1], 15, bodyCol);
+        drawLimb(ctx, hip[0], hip[1], sh[0], sh[1], 21, bodyCol);
+        drawIapBelt(ctx, (hip[0] + sh[0]) * 0.5, (hip[1] + sh[1]) * 0.5, b, 1.15);
         drawHead(ctx, sh[0] + 22, sh[1] - 10, 14, 1);
-        // Support arm on chair
-        drawLimb(ctx, sh[0], sh[1] + 4, w * 0.62, floorY - 88, 9, backCol);
-        // Rowing arm
-        const handX = lerp(foot[0] + 4, hip[0] + 28, p);
-        const handY = lerp(floorY - 72, sh[1] + 24, p);
-        drawTargetGlow(ctx, sh[0] - 12, sh[1] + 12, 30, 0.4 + 0.6 * p);
-        drawBand(ctx, [[foot[0], floorY - 2], [handX, handY]], p);
-        drawLimb(ctx, sh[0], sh[1] + 6, handX, handY, 10, accentCol);
+
+        // Both arms rowing symmetrically from stretched down to waist squeeze
+        const handX = lerp(footL[0] + 8, hip[0] + 26, p);
+        const handY = lerp(floorY - 70, hip[1] + 18, p);
+        const elbX = lerp(sh[0] - 4, hip[0] + 20, p);
+        const elbY = lerp(sh[1] + 48, sh[1] - 6, p);
+
+        // Far arm (slightly offset for crisp two-arm depth)
+        drawBand(ctx, [[footR[0], floorY - 2], [handX + 8, handY - 6]], p);
+        drawLimb(ctx, sh[0] + 4, sh[1] + 4, elbX + 10, elbY - 6, 9, backCol);
+        drawLimb(ctx, elbX + 10, elbY - 6, handX + 8, handY - 6, 8, backCol);
+
+        // Near arm
+        drawTargetGlow(ctx, sh[0] - 12, sh[1] + 10, 32, 0.4 + 0.6 * p);
+        drawBand(ctx, [[footL[0], floorY - 2], [handX, handY]], p);
+        drawLimb(ctx, sh[0], sh[1] + 6, elbX, elbY, 10, accentCol);
+        drawLimb(ctx, elbX, elbY, handX, handY, 9, accentCol);
         break;
       }
 

@@ -1489,9 +1489,12 @@ button {
   display: flex;
   flex-direction: column;
   align-items: flex-end;
+  gap: 8px;
+  pointer-events: none;
 }
 
 .qt-dock-pill {
+  pointer-events: auto;
   display: inline-flex;
   align-items: center;
   padding: 6px 8px;
@@ -1604,6 +1607,7 @@ button {
 }
 
 .qt-dock-card {
+  pointer-events: auto;
   width: 336px;
   max-width: calc(100vw - 32px);
   background: rgba(24, 34, 43, 0.97);
@@ -2166,14 +2170,6 @@ button {
   cursor: pointer;
 }
 
-.qq-stage-video {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  background: #141C24;
-}
-
 .qq-stage-footer {
   display: flex;
   align-items: center;
@@ -2269,4 +2265,141 @@ button {
   background: var(--bg-soft);
   font-weight: 800;
   flex-shrink: 0;
+}
+
+/* ==========================================================================
+   Persistent 100% Real-Photo Living Desktop-Pet QiuQiu (Above Bottom-Right Timer)
+   ========================================================================== */
+.real-qq-dock {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  max-width: calc(100vw - 16px);
+  pointer-events: none;
+  margin-bottom: -8px;
+}
+
+.real-qq-bubble {
+  pointer-events: auto;
+  position: relative;
+  margin-bottom: 4px;
+  max-width: min(276px, calc(100vw - 24px));
+  background: rgba(255, 255, 255, 0.98);
+  color: var(--ink);
+  border: 1.5px solid rgba(45, 106, 94, 0.34);
+  border-radius: 16px;
+  padding: 9px 12px 10px;
+  box-shadow: 0 10px 26px rgba(31, 41, 51, 0.16);
+  animation: real-qq-pop 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  --qq-arrow-right: 54px;
+}
+
+.real-qq-bubble::after {
+  content: "";
+  position: absolute;
+  right: var(--qq-arrow-right);
+  bottom: -7px;
+  width: 11px;
+  height: 11px;
+  background: rgba(255, 255, 255, 0.98);
+  border-right: 1.5px solid rgba(45, 106, 94, 0.34);
+  border-bottom: 1.5px solid rgba(45, 106, 94, 0.34);
+  transform: rotate(45deg);
+  transition: right 0.12s linear;
+}
+
+.real-qq-bubble-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.real-qq-badge {
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: var(--coral-dark);
+}
+
+.real-qq-bubble-close {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--bg-soft);
+  color: var(--ink-muted);
+  font-size: 11px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.real-qq-bubble-close:hover {
+  background: var(--coral-tint);
+  color: var(--coral-dark);
+}
+
+.real-qq-quote {
+  font-size: 0.84rem;
+  font-weight: 700;
+  line-height: 1.48;
+  color: var(--ink);
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  word-break: break-word;
+}
+
+/* Transparent runway directly above the timer width (walks & trots left <-> right!) */
+.real-qq-runway {
+  position: relative;
+  width: min(286px, calc(100vw - 20px));
+  height: 104px;
+  pointer-events: none;
+}
+
+.real-qq-pet-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  background: transparent;
+}
+
+/* Dynamic clickable hitbox that follows QiuQiu's exact live X position (rest passes clicks through!) */
+.real-qq-hit-btn {
+  pointer-events: auto;
+  position: absolute;
+  bottom: 0;
+  left: 170px;
+  width: 96px;
+  height: 92px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+@media (min-width: 960px) {
+  .real-qq-runway {
+    width: 336px;
+    height: 118px;
+  }
+
+  .real-qq-hit-btn {
+    width: 108px;
+    height: 104px;
+  }
+
+  .real-qq-bubble {
+    max-width: 320px;
+  }
+}
+
+@keyframes real-qq-pop {
+  0% { opacity: 0; transform: translate3d(0, 8px, 0) scale(0.95); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
 }
